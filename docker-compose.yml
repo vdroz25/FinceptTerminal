@@ -1,0 +1,19 @@
+services:
+  fincept-terminal:
+    image: fincept-terminal:latest
+    container_name: fincept-terminal
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    profiles: ["manual"]
+    network_mode: host
+    environment:
+      DISPLAY: "${DISPLAY:-:1}"
+      QT_X11_NO_MITSHM: "1"
+      XDG_RUNTIME_DIR: "/tmp/runtime-fincept"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/root/.Xauthority:ro
+    stdin_open: true
+    tty: true
